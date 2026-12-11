@@ -634,7 +634,9 @@
       });
     } catch (e) {}
   }
-  var tm; function schedule() { clearTimeout(tm); tm = setTimeout(run, 120); }
-  if (document.readyState !== 'loading') run(); else document.addEventListener('DOMContentLoaded', run);
-  try { new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  function boot() { run(); }
+  if (document.readyState !== 'loading') boot(); else document.addEventListener('DOMContentLoaded', boot);
+  try { new MutationObserver(function () { run(); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
+  var n = 0, iv = setInterval(function () { run(); if (++n > 120) clearInterval(iv); }, 400);
+  window.addEventListener('popstate', run); window.addEventListener('pageshow', run);
 })();
