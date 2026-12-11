@@ -66,4 +66,4 @@ export const genericName = (k) => (GENERIC[baseKey(k)] || {}).name || 'Handbag -
 export const adminKey = (k) => { const g = GENERIC[baseKey(k)]; return g ? 'admin:' + g.handle : baseKey(k); };
 
 /* precios fijos en MXN (no dependen del tipo de cambio) */
-export const MXN_FIX = { 'chanel-25-mini': 4900, 'chanel-25-mini-kit': 4900, 'louis-vuitton-alma-bb-bag': 4900 };
+export const MXN_FIX = { 'chanel-25-mini': 4900, 'chanel-25-mini-kit': 4900, 'chanel-25-mini-white': 4900, 'chanel-25-mini-white-kit': 4900, 'chanel-25-mini-silver': 4900, 'chanel-25-mini-silver-kit': 4900, 'chanel-25-mini-burgundy': 4900, 'chanel-25-mini-burgundy-kit': 4900, 'louis-vuitton-alma-bb-bag': 4900 };
