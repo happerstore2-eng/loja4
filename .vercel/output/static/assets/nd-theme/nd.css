@@ -166,10 +166,10 @@ body.nd-list #root main .grid.items-stretch > div.nd-hide{display:none!important
 #root footer:not(aside footer) > div:last-child{background:#f5f5f5!important}
 #root footer:not(aside footer) > div:last-child *{font-size:13px!important;color:var(--nd-grey)!important}
 
-/* mobile: logo 30% maior + sem Add to Bag nos cards da /bags */
+/* mobile: logo 30% maior + Add to Bag (preto) visivel nos cards da /bags */
 @media (max-width:1023px){
   #root header.bg-white a.absolute[href="/home"]::after{width:208px!important;height:57px!important}
-  body.nd-list #root main .grid.items-stretch > div.group > button{display:none!important}
+  body.nd-list #root main .grid.items-stretch > div.group > button{display:inline-flex!important;align-items:center;justify-content:center;background:#000!important;color:#fff!important;border:0!important;border-radius:0!important;width:calc(100% - 20px)!important;margin:0 10px 12px!important;height:40px!important}
 }
 
 /* ===== LOJA 4 — luxbagmx: estilo inspirado no El Palacio de Hierro ===== */
