@@ -487,6 +487,8 @@
       '<div class="lp-2">' + f('cp', 'Código postal', 'text', 'required inputmode="numeric" maxlength="5"') + f('city', 'Ciudad o municipio') + '</div>' +
       '<label class="lp-f"><span>Estado</span><select name="state" required><option value="">Selecciona tu estado</option>' + ESTADOS.map(function (e) { return '<option>' + e + '</option>'; }).join('') + '</select></label>' +
       f('notes', 'Referencias para la entrega (opcional)', 'text', '') +
+      '<h3>Método de envío</h3>' +
+      '<label class="lp-m"><input type="radio" name="shipping" value="local-mx" checked><span class="lp-mi" aria-hidden="true" style="display:inline-flex;align-items:center;justify-content:center;font-size:20px">🚚</span><div><b>Entrega Local México — Envío Express</b><small>Enviamos desde nuestro almacén en México · 24 a 72 h hábiles · <b>Gratis</b></small></div></label>' +
       '<h3>Método de pago</h3>' +
       '<label class="lp-m"><input type="radio" name="method" value="SPEI" checked><img class="lp-mi" src="/assets/mx/spei.png" alt="SPEI"><div><b>Transferencia SPEI</b><small>Paga desde la app o banca en línea de tu banco. Confirmación en minutos.</small></div></label>' +
       '<label class="lp-m' + (oxxo ? '' : ' off') + '"><input type="radio" name="method" value="OXXO"' + (oxxo ? '' : ' disabled') + '><img class="lp-mi" src="/assets/mx/oxxo.png" alt="OXXO"><div><b>Efectivo en OXXO</b><small>' + (oxxo ? 'Paga en cualquier tienda OXXO con tu referencia. Confirmación de 1 a 2 días.' : 'Disponible para compras de hasta $10,000 MXN.') + '</small></div></label>' +
@@ -610,4 +612,26 @@
   window.addEventListener('popstate', schedule);
   ['pushState', 'replaceState'].forEach(function (m) { var o = history[m]; history[m] = function () { var r = o.apply(this, arguments); schedule(); return r; }; });
   schedule();
+})();
+
+/* ===== LX_FIX_4900: 25 Mini coloridas sempre 4.900 na vitrine/gaveta ===== */
+(function () {
+  var SEL = 'a[href*="/w/b25-wht"],a[href*="/w/b25-slv"],a[href*="/w/b25-brg"]';
+  function fixBox(box) {
+    if (!box) return;
+    [].forEach.call(box.querySelectorAll('span,p,div,b,strong'), function (sp) {
+      if (sp.children && sp.children.length) return;
+      var t = (sp.textContent || '').trim();
+      if (!/^\$\s?[0-9][0-9.,]*$/.test(t)) return;
+      if (/4[,.]?900/.test(t)) return;
+      var lt = false; try { lt = (getComputedStyle(sp).textDecorationLine || '').indexOf('line-through') >= 0; } catch (e) {}
+      var cls = ((sp.className || '') + ' ' + ((sp.parentNode && sp.parentNode.className) || '')).toString();
+      if (lt || /line-through|compare|strike|through|tach/i.test(cls)) return;
+      sp.textContent = '$4,900.00';
+    });
+  }
+  function run() { try { [].forEach.call(document.querySelectorAll(SEL), function (a) { fixBox(a.closest('div.group,li,article,.nd-card') || a.parentNode); }); } catch (e) {} }
+  var tm; function schedule() { clearTimeout(tm); tm = setTimeout(run, 120); }
+  if (document.readyState !== 'loading') run(); else document.addEventListener('DOMContentLoaded', run);
+  try { new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
 })();
