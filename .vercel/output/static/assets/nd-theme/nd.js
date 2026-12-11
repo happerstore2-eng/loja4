@@ -614,24 +614,27 @@
   schedule();
 })();
 
-/* ===== LX_FIX_4900: 25 Mini coloridas sempre 4.900 na vitrine/gaveta ===== */
+/* ===== LX_FIX_4900: 25 Mini coloridas sempre 4.900 (vitrine/gaveta/produto) ===== */
 (function () {
-  var SEL = 'a[href*="/w/b25-wht"],a[href*="/w/b25-slv"],a[href*="/w/b25-brg"]';
-  function fixBox(box) {
-    if (!box) return;
-    [].forEach.call(box.querySelectorAll('span,p,div,b,strong'), function (sp) {
-      if (sp.children && sp.children.length) return;
-      var t = (sp.textContent || '').trim();
-      if (!/^\$\s?[0-9][0-9.,]*$/.test(t)) return;
-      if (/4[,.]?900/.test(t)) return;
-      var lt = false; try { lt = (getComputedStyle(sp).textDecorationLine || '').indexOf('line-through') >= 0; } catch (e) {}
-      var cls = ((sp.className || '') + ' ' + ((sp.parentNode && sp.parentNode.className) || '')).toString();
-      if (lt || /line-through|compare|strike|through|tach/i.test(cls)) return;
-      sp.textContent = '$4,900.00';
-    });
+  var RE = /(\/ch-25-(wht|slv|brg))$|\/w\/b25-(wht|slv|brg)/;
+  function run() {
+    try {
+      [].forEach.call(document.querySelectorAll('span,p,div,b,strong'), function (sp) {
+        if (sp.children && sp.children.length) return;
+        var t = (sp.textContent || '').trim();
+        if (!/^\$\s?[0-9][0-9.,]*$/.test(t)) return;
+        if (/4[,.]?900/.test(t)) return;
+        var a = sp.closest ? sp.closest('a[href]') : null;
+        if (!a || !RE.test(a.getAttribute('href') || '')) return;
+        var lt = false; try { lt = (getComputedStyle(sp).textDecorationLine || '').indexOf('line-through') >= 0; } catch (e) {}
+        var cls = ((sp.className || '') + ' ' + ((sp.parentNode && sp.parentNode.className) || '')).toString();
+        if (lt || /line-through|compare|strike|through|tach/i.test(cls)) { sp.style.display = 'none'; return; }
+        if (/4[,.]?900/.test(t)) return;
+        sp.textContent = '$4,900.00';
+      });
+    } catch (e) {}
   }
-  function run() { try { [].forEach.call(document.querySelectorAll(SEL), function (a) { fixBox(a.closest('div.group,li,article,.nd-card') || a.parentNode); }); } catch (e) {} }
   var tm; function schedule() { clearTimeout(tm); tm = setTimeout(run, 120); }
   if (document.readyState !== 'loading') run(); else document.addEventListener('DOMContentLoaded', run);
-  try { new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  try { new MutationObserver(schedule).observe(document.documentElement, { childList: true, subtree: true, characterData: true }); } catch (e) {}
 })();
