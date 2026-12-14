@@ -1,6 +1,13 @@
 /* STORE 3 — department-store theme layer. Visual only: every link goes to the
    store's own pages; cart, prices and checkout stay in the app. */
 (function () {
+  /* LX_ISO: landings isoladas servem a página de outra rota (ex.: /lv-bb-ttk-6 = /w/dome-bb).
+     lxPath() devolve a rota "efetiva" para o tema tratar a landing igual à página de origem. */
+  function lxPath() {
+    var p = location.pathname.replace(/\/+$/, '') || '/';
+    var iso = window.__LX_ISO;
+    return iso && p === '/' + iso.slug ? iso.as : p;
+  }
   /* ===== LX_FBC_PERSIST: grava fbclid->_fbc (e _fbp) em cookie 1st-party na 1a visita,
      para que o Purchase server-side (CAPI, lido do cookie) sempre receba o click id do anúncio ===== */
   try {
@@ -357,7 +364,7 @@
   var LX_GONE = { '/w/sig-cross': '/bags', '/w/sh-20': '/w/sh-26-brn', '/co-tb-20': '/w/sh-26-brn' };
   var LX_GONE_NAMES = /Mini Signature Canvas Crossbody|Tabby Shoulder 20|Mini Rowan Crossbody|Bolsa cruzada mini de lona Signature|Tabby de hombro 20/i;
   function lxRemove() {
-    var to = LX_GONE[location.pathname.replace(/\/$/, '')];
+    var to = LX_GONE[lxPath()];
     if (to) { history.replaceState(null, '', to); window.dispatchEvent(new PopStateEvent('popstate', { state: null })); return; }
     [].forEach.call(document.querySelectorAll('a[href]'), function (a) {
       if (!LX_GONE[a.getAttribute('href')]) return;
@@ -414,7 +421,7 @@
     btn.insertAdjacentElement('afterend', d.firstChild);
   }
   function fixWhopPrice() {
-    var m = location.pathname.replace(/\/$/, '').match(/^\/w\/([a-z0-9-]+)$/i);
+    var m = lxPath().match(/^\/w\/([a-z0-9-]+)$/i);
     if (!m) return;
     var e = by('/w/' + m[1]); if (!e || !e.mx) return;
     var main = document.querySelector('main') || document.getElementById('root') || document.body;
@@ -445,7 +452,7 @@
     [].forEach.call(document.querySelectorAll('button'), function (b) {
       if (b.closest('#lx-pay') || b.querySelector('.lx-pb')) return;
       var t = (b.textContent || '').trim().toLowerCase();
-      var pth = location.pathname.replace(/\/+$/, '') || '/';
+      var pth = lxPath();
       var inList = pth === '/bags' || pth === '/' || pth === '/home' || b.closest('.grid, .p-grid, .nd-card, div.group');
       if ((t.indexOf('agregar a la bolsa') >= 0 || t.indexOf('add to bag') >= 0) && !inList) badgeAfter(b, false);
       else if (t.indexOf('pago seguro') >= 0 || t.indexOf('secure checkout') >= 0) badgeAfter(b, true);
@@ -593,10 +600,10 @@
   function tick() {
     queued = false;
     lxRemove();
-    ensurePay(location.pathname.replace(/\/$/, '') === '/pago');
+    ensurePay(lxPath() === '/pago');
     fixTitle();
     fixBrandText();
-    var p = location.pathname.replace(/\/+$/, '') || '/';
+    var p = lxPath();
     ensureChrome();
     ensureHome(p === '/' || p === '/home');
     ensureList(p === '/bags');

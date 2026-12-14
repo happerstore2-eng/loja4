@@ -1,94 +1,164 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es-MX">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Louis Vuitton Alma BB — Oferta exclusiva</title>
-<style>
-  :root{--ink:#111;--muted:#6b6b6b;--line:#e7e7e7;--gold:#b08d57;--bg:#fff;--red:#b11}
-  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);line-height:1.5}
-  .wrap{max-width:520px;margin:0 auto;padding-bottom:88px}
-  .brand{text-align:center;font-size:14px;letter-spacing:.28em;padding:14px 10px;border-bottom:1px solid var(--line);font-weight:700}
-  .hero img{width:100%;display:block}
-  .pad{padding:16px 18px}
-  h1{font-size:23px;font-weight:700;letter-spacing:.01em;margin:4px 0 2px}
-  .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
-  .price{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
-  .price .now{font-size:26px;font-weight:700}
-  .price .was{color:var(--muted);text-decoration:line-through;font-size:16px}
-  .price .off{background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;font-family:Arial,sans-serif}
-  .gift{font-size:14px;color:#8a6d3b;margin:6px 0 2px}
-  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
-  .badge{display:flex;align-items:center;gap:6px;font-family:Arial,sans-serif;font-size:12px;color:#333;border:1px solid var(--line);border-radius:20px;padding:6px 11px}
-  .pay{display:flex;align-items:center;gap:8px;margin:14px 0}
-  .pay img{height:24px;width:auto}
-  .pay span{font-family:Arial,sans-serif;font-size:12px;color:var(--muted)}
-  .cta{display:block;width:100%;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:16px;font-family:Arial,sans-serif;font-size:16px;font-weight:700;letter-spacing:.02em;cursor:pointer;text-align:center}
-  .cta:active{transform:translateY(1px)}
-  .desc{font-size:15px;color:#333;margin-top:16px}
-  .desc li{margin:4px 0 4px 18px}
-  .gallery img{width:100%;display:block;border-top:1px solid var(--line)}
-  .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;z-index:9}
-  .sticky .row{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
-  .sticky .p{font-family:Arial,sans-serif;font-weight:700;font-size:16px;white-space:nowrap}
-  .sticky .cta{flex:1}
-  .foot{text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:11px;padding:18px}
-</style>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- LX_ISO: landing isolada /lv-bb-ttk-6 = página /w/dome-bb com o tema da loja 4,
+         sem header/carrinho/OXXO-SPEI/recomendações/rodapé; checkout Shopify direto
+         com variant ID + idioma/país configurados no /checkouts (site_settings.landings_cfg). -->
+    <style id="lx-iso-css">
+      html.lx-iso body #root .whop-bag-page > div.relative.flex.w-full,
+      html.lx-iso body #root .whop-bag-page > a.p-ann,
+      html.lx-iso body #root .whop-bag-page > .nd-nav,
+      html.lx-iso body #root .whop-bag-page > header nav,
+      html.lx-iso body #root .whop-bag-page > header aside,
+      html.lx-iso body #root .whop-bag-page > header > div > div.flex,
+      html.lx-iso body #root .whop-bag-page > header > div > div.flex *,
+      html.lx-iso body #root .whop-bag-page > header .nd-search,
+      html.lx-iso body #root .whop-bag-page > header .p-user,
+      html.lx-iso body #root .whop-bag-page > footer,
+      html.lx-iso body #root .whop-bag-page > .p-foot,
+      html.lx-iso body #root .whop-bag-page section:has(#you-may-also-like-scroll),
+      html.lx-iso body #root #you-may-also-like-scroll,
+      html.lx-iso body #root .lx-pb,
+      html.lx-iso body #root [data-lx-iso-hide],
+      html.lx-iso body > aside { display: none !important; visibility: hidden !important; }
+      html.lx-iso body #root .whop-bag-page > header a { pointer-events: none !important; cursor: default !important; }
+      html.lx-iso body #root .whop-bag-page { padding-bottom: 72px; }
+    </style>
+    <script>
+      (function () {
+        var ISO = { slug: 'lv-bb-ttk-6', as: '/w/dome-bb' };
+        window.__LX_ISO = ISO;
+        document.documentElement.classList.add('lx-iso');
+        var real = '/' + ISO.slug + location.search + location.hash;
+        // A app renderiza a rota de origem (mesma página e tema); a URL real volta logo depois.
+        try { history.replaceState(history.state, '', ISO.as + location.search + location.hash); } catch (e) {}
+
+        var CFG = null, DOM = 'checkout.pnt-collectionusa.com', PRICE = '', PRICE_NUM = 0;
+        function rpc(n, a) {
+          return fetch('/api/rpc', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: n, args: a || {} }) })
+            .then(function (r) { return r.json(); });
+        }
+        var ready = Promise.all([
+          rpc('get_setting', { _key: 'landings_cfg' }).then(function (c) { if (c && c[ISO.slug]) CFG = c[ISO.slug]; }).catch(function () {}),
+          rpc('get_active_checkout_config', {}).then(function (a) { if (a && a[0] && a[0].domain) DOM = a[0].domain; }).catch(function () {})
+        ]);
+
+        var BUY = /agregar a la bolsa|a[ñn]adir a la bolsa|comprar ahora|secure checkout|pago seguro|opening checkout|unavailable|add to bag/i;
+        function inPage(el) { return el && el.closest && el.closest('.whop-bag-page') && !el.closest('header, aside, footer, .p-foot, #you-may-also-like-scroll'); }
+        function isBuy(el) { return inPage(el) && el.tagName === 'BUTTON' && BUY.test(el.textContent || ''); }
+
+        var going = false;
+        function go() {
+          if (going) return; going = true;
+          ready.then(function () {
+            var vid = CFG && CFG.variantId;
+            if (!vid) { going = false; alert('El checkout se está configurando. Intenta de nuevo en unos segundos.'); return; }
+            var lang = CFG.lang || 'es', ctry = CFG.country || 'MX';
+            try { if (window.fbq) window.fbq('track', 'InitiateCheckout', { value: PRICE_NUM, currency: 'MXN', content_ids: [ISO.slug], content_type: 'product', num_items: 1 }); } catch (e) {}
+            try { if (window.ttq) window.ttq.track('InitiateCheckout', { value: PRICE_NUM, currency: 'MXN', content_id: ISO.slug, quantity: 1 }); } catch (e) {}
+            location.href = 'https://' + DOM + '/cart/' + encodeURIComponent(vid) + ':1?locale=' + encodeURIComponent(lang) + '&country=' + encodeURIComponent(ctry);
+            setTimeout(function () { going = false; }, 4000);
+          });
+        }
+        // Captura antes do React/tema: os botões de compra nunca vão pro carrinho.
+        window.addEventListener('click', function (e) {
+          var b = e.target && e.target.closest && e.target.closest('button');
+          if (!isBuy(b)) return;
+          e.preventDefault(); e.stopImmediatePropagation(); e.stopPropagation();
+          go();
+        }, true);
+
+        function setLabel(btn, txt) {
+          var tn = null;
+          for (var i = btn.childNodes.length - 1; i >= 0; i--) {
+            var n = btn.childNodes[i];
+            if (n.nodeType === 3 && n.nodeValue.trim()) { tn = n; break; }
+            if (n.nodeType === 1 && n.tagName !== 'svg' && n.tagName !== 'SVG' && !n.querySelector('svg') && (n.textContent || '').trim()) { tn = n; break; }
+          }
+          if (!tn) return;
+          if (tn.nodeType === 3) { if (tn.nodeValue.trim() !== txt) tn.nodeValue = txt; }
+          else if (tn.textContent.trim() !== txt) tn.textContent = txt;
+        }
+
+        var LOCAL_IMGS = ['/assets/alma-bb-main.jpg', '/assets/alma-bb-front-view.png', '/assets/24f85a82-1894-4346-9840-7db4b5d978de/alma-bb-unboxing-324.png'];
+        var restored = false;
+        function polish() {
+          var page = document.querySelector('.whop-bag-page');
+          if (!page) return;
+          if (!restored && document.getElementById('buy-section')) {
+            restored = true;
+            try { history.replaceState(history.state, '', real); } catch (e) {}
+          }
+          // preço principal (o tema fixa em MXN) -> reaproveitado no CTA final e nos eventos
+          var sp = [].filter.call(document.querySelectorAll('#buy-section span'), function (s) {
+            var c = String(s.className || '');
+            return !s.children.length && c.indexOf('font-semibold') >= 0 && c.indexOf('line-through') < 0 && /^\$\s?[0-9][0-9.,]*$/.test((s.textContent || '').trim());
+          })[0];
+          if (sp) { PRICE = sp.textContent.trim(); PRICE_NUM = parseFloat(PRICE.replace(/[^0-9.]/g, '')) || 0; }
+          [].forEach.call(page.querySelectorAll('h2'), function (h) {
+            if (!PRICE || !/hazla tuya|make it yours/i.test(h.textContent || '')) return;
+            var w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), n;
+            while ((n = w.nextNode())) {
+              if (/\$\s?[0-9]/.test(n.nodeValue) && n.nodeValue.indexOf(PRICE) < 0) n.nodeValue = n.nodeValue.replace(/\$\s?[0-9][0-9.,]*/, PRICE);
+            }
+          });
+          [].forEach.call(page.querySelectorAll('button'), function (b) { if (isBuy(b)) setLabel(b, 'COMPRAR AHORA'); });
+          [].forEach.call(page.querySelectorAll('section'), function (s) {
+            if (s.querySelector('#you-may-also-like-scroll') || /tambi[ée]n te puede gustar/i.test((s.querySelector('h2,h3') || {}).textContent || '')) s.setAttribute('data-lx-iso-hide', '');
+          });
+          // fotos externas que não carregarem caem para as fotos locais da Alma BB
+          [].forEach.call(document.querySelectorAll('#buy-section img'), function (img, i) {
+            if (img.dataset.lxFb || !/louisvuitton\.com/.test(img.src)) return;
+            if (img.complete && img.naturalWidth === 0) { img.dataset.lxFb = '1'; img.removeAttribute('srcset'); img.src = LOCAL_IMGS[Math.min(i, LOCAL_IMGS.length - 1)]; }
+          });
+        }
+        function loop() { try { polish(); } catch (e) {} }
+        document.addEventListener('DOMContentLoaded', loop);
+        setInterval(loop, 300);
+      })();
+    </script>
+    <meta name="referrer" content="no-referrer" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>Louis Vuitton Bolsa Alma BB</title>
+    <link rel="icon" href="data:," />
+    <!-- Harrods typography: EB Garamond (serif) + Cormorant Garamond + Jost (sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <meta name="description" content="Panthari is your go-to destination for premium sneakers designed for everyday comfort, modern style, and high-performance wear.">
+    <meta name="author" content="Lovable" />
+
+    <!-- TODO: Update og:title to match your application name -->
+    
+    
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/6LPLzzlTlJZ4AnD8pTV2HMNHiRj2/social-images/social-1774399336936-SIMBOLO_BRANCO.webp">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://storage.googleapis.com/gpt-engineer-file-uploads/6LPLzzlTlJZ4AnD8pTV2HMNHiRj2/social-images/social-1774399336936-SIMBOLO_BRANCO.webp">
+    
+  
+  
+  
+
+  <!-- Pixels are managed dynamically via /admin-pixels -->
+
+  <meta property="og:title" content="Panthari">
+  <meta name="twitter:title" content="Panthari">
+  <meta property="og:description" content="Panthari is your go-to destination for premium sneakers designed for everyday comfort, modern style, and high-performance wear.">
+  <meta name="twitter:description" content="Panthari is your go-to destination for premium sneakers designed for everyday comfort, modern style, and high-performance wear.">
+  <script type="module" crossorigin src="/assets/index-5avMEusA-mx.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DvTUkuDN.css">
 </head>
-<body>
-<div class="wrap">
-  <div class="brand">EL PALACIO DE HIERRO</div>
-  <div class="hero"><img src="/assets/alma-bb-main.jpg" alt="Louis Vuitton Alma BB"></div>
-  <div class="pad">
-    <h1>Louis Vuitton Alma BB</h1>
-    <div class="sub">Bolsa en piel Monogram · Edición icónica</div>
-    <div class="price"><span class="now">$4,900.00</span><span class="was">$9,800.00</span><span class="off">-50%</span></div>
-    <div class="gift">🎁 Incluye Aretes de regalo sin costo</div>
-    <div class="badges">
-      <span class="badge">🚚 Envío local México · Gratis</span>
-      <span class="badge">⏱ Entrega 24–72 h</span>
-      <span class="badge">🔒 Pago seguro</span>
-    </div>
-    <div class="pay"><img src="/assets/mx/oxxo.png" alt="OXXO"><img src="/assets/mx/spei.png" alt="SPEI"><span>Paga en OXXO o por transferencia SPEI</span></div>
-    <button class="cta" onclick="comprar()">Comprar ahora</button>
-    <ul class="desc">
-      <li>Piel Monogram auténtica con herrajes dorados.</li>
-      <li>Incluye bolsa de polvo y caja de regalo.</li>
-      <li>Enviamos desde nuestro almacén en México.</li>
-    </ul>
-  </div>
-  <div class="gallery">
-    <img src="/assets/alma-bb-front-view.png" alt="Louis Vuitton Alma BB vista frontal" loading="lazy">
-    <img src="/assets/24f85a82-1894-4346-9840-7db4b5d978de/alma-bb-unboxing-324.png" alt="Unboxing" loading="lazy">
-  </div>
-  <div class="foot">© El Palacio de Hierro · Todos los derechos reservados</div>
-</div>
-<div class="sticky"><div class="row"><div class="p">$4,900.00</div><button class="cta" onclick="comprar()">Comprar ahora</button></div></div>
-<script>
-// Checkout Shopify: variant ID + idioma/país forçados, configurados no /checkouts (landings_cfg).
-var LZ=null, DOM='checkout.pnt-collectionusa.com', READY=null;
-async function _rpc(name,args){
-  var r=await fetch('/api/rpc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name,args:args||{}})});
-  return await r.json();
-}
-function _load(){
-  READY=(async function(){
-    try{var c=await _rpc('get_setting',{_key:'landings_cfg'}); if(c&&c['lv-bb-ttk-6']) LZ=c['lv-bb-ttk-6'];}catch(e){}
-    try{var a=await _rpc('get_active_checkout_config',{}); if(a&&a[0]&&a[0].domain) DOM=a[0].domain;}catch(e){}
-  })();
-  return READY;
-}
-_load();
-async function comprar(){
-  if(READY){ try{await READY;}catch(e){} }
-  var vid=LZ&&LZ.variantId;
-  if(!vid){ alert('El checkout se está configurando. Intenta de nuevo en unos segundos.'); return; }
-  var lang=(LZ&&LZ.lang)||'es', country=(LZ&&LZ.country)||'MX';
-  var url='https://'+DOM+'/cart/'+encodeURIComponent(vid)+':1?locale='+encodeURIComponent(lang)+'&country='+encodeURIComponent(country);
-  location.href=url;
-}
-</script>
-</body>
+
+  <body>
+    <div id="root"></div>
+    <script src="/assets/lv-gift/gift.js" defer></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&family=Montserrat:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;500;600&family=Pinyon+Script&display=swap" />
+    <link rel="stylesheet" href="/assets/nd-theme/nd.css?v=1797220000" />
+    <script src="/assets/nd-theme/nd.js?v=1797220000" defer></script>
+  </body>
 </html>
