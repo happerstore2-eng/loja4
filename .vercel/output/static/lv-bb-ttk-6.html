@@ -71,7 +71,7 @@
 var LZ=null, DOM='checkout.pnt-collectionusa.com', READY=null;
 async function _rpc(name,args){
   var r=await fetch('/api/rpc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name,args:args||{}})});
-  var d=await r.json(); return d&&d.data;
+  return await r.json();
 }
 function _load(){
   READY=(async function(){
