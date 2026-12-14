@@ -67,13 +67,27 @@
 </div>
 <div class="sticky"><div class="row"><div class="p">$4,900.00</div><button class="cta" onclick="comprar()">Comprar ahora</button></div></div>
 <script>
-function comprar(){
-  var cart={items:[
-    {key:'admin:bg-063',name:'Louis Vuitton Alma BB',image:'/assets/alma-bb-main.jpg',qty:1,usd:0,unit:4900,free:false},
-    {key:'gift-earrings',name:'Aretes de regalo',image:'/assets/lv-gift/lv-earrings.webp',qty:1,usd:0,unit:0,free:true}
-  ],total:4900,at:Date.now()};
-  try{localStorage.setItem('lx_pay_cart',JSON.stringify(cart));}catch(e){}
-  location.href='/pago';
+// Checkout Shopify: variant ID + idioma/país forçados, configurados no /checkouts (landings_cfg).
+var LZ=null, DOM='checkout.pnt-collectionusa.com', READY=null;
+async function _rpc(name,args){
+  var r=await fetch('/api/rpc',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name,args:args||{}})});
+  var d=await r.json(); return d&&d.data;
+}
+function _load(){
+  READY=(async function(){
+    try{var c=await _rpc('get_setting',{_key:'landings_cfg'}); if(c&&c['lv-bb-ttk-6']) LZ=c['lv-bb-ttk-6'];}catch(e){}
+    try{var a=await _rpc('get_active_checkout_config',{}); if(a&&a[0]&&a[0].domain) DOM=a[0].domain;}catch(e){}
+  })();
+  return READY;
+}
+_load();
+async function comprar(){
+  if(READY){ try{await READY;}catch(e){} }
+  var vid=LZ&&LZ.variantId;
+  if(!vid){ alert('El checkout se está configurando. Intenta de nuevo en unos segundos.'); return; }
+  var lang=(LZ&&LZ.lang)||'es', country=(LZ&&LZ.country)||'MX';
+  var url='https://'+DOM+'/cart/'+encodeURIComponent(vid)+':1?locale='+encodeURIComponent(lang)+'&country='+encodeURIComponent(country);
+  location.href=url;
 }
 </script>
 </body>
