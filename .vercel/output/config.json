@@ -1,38 +1,42 @@
 {
-  "version": 3,
-  "routes": [
-    {
-      "src": "^/(.*)",
-      "dest": "/$1",
-      "continue": true,
-      "check": true
-    },
-    {
-      "src": "^/sb/(.*)$",
-      "dest": "/api/sbproxy?p=$1"
-    },
-    {
-      "src": "^/api/store-logo$",
-      "dest": "https://www.usepanthari.com/api/store-logo"
-    },
-    {
-      "handle": "filesystem"
-    },
-    {
-      "src": "^/api/(fn|auth|rpc|table)(/.*)?$",
-      "dest": "https://www.usepanthari.com/api/$1$2"
-    },
-    {
-      "src": "^/admin(/.*)?$",
-      "dest": "https://www.usepanthari.com/admin$1"
-    },
-    {
-      "src": "^/assets/(.*)$",
-      "dest": "https://www.usepanthari.com/assets/$1"
-    },
-    {
-      "src": "^/.*",
-      "dest": "/index.html"
-    }
-  ]
+"version": 3,
+"routes": [
+{
+"src": "^/(.*)",
+"dest": "/$1",
+"continue": true,
+"check": true
+},
+{
+"src": "^/sb/(.*)$",
+"dest": "/api/sbproxy?p=$1"
+},
+{
+"src": "^/api/store-logo$",
+"dest": "https://www.usepanthari.com/api/store-logo"
+},
+{
+"handle": "filesystem"
+},
+{
+"src": "^/api/(fn|auth|rpc|table)(/.*)?$",
+"dest": "https://www.usepanthari.com/api/$1$2"
+},
+{
+"src": "^/admin(/.*)?$",
+"dest": "https://www.usepanthari.com/admin$1"
+},
+{
+"src": "^/assets/(.*)$",
+"dest": "https://www.usepanthari.com/assets/$1"
+},
+{
+"src": "^/lv-bb-ttk-6/?$",
+"dest": "/lv-bb-ttk-6.html"
+},
+{
+"src": "^/.*",
+"dest": "/index.html"
+}
+]
 }

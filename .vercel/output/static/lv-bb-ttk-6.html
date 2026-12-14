@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Louis Vuitton Alma BB — Oferta exclusiva</title>
+<style>
+  :root{--ink:#111;--muted:#6b6b6b;--line:#e7e7e7;--gold:#b08d57;--bg:#fff;--red:#b11}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);line-height:1.5}
+  .wrap{max-width:520px;margin:0 auto;padding-bottom:88px}
+  .brand{text-align:center;font-size:14px;letter-spacing:.28em;padding:14px 10px;border-bottom:1px solid var(--line);font-weight:700}
+  .hero img{width:100%;display:block}
+  .pad{padding:16px 18px}
+  h1{font-size:23px;font-weight:700;letter-spacing:.01em;margin:4px 0 2px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:12px}
+  .price{display:flex;align-items:baseline;gap:10px;margin:8px 0 4px}
+  .price .now{font-size:26px;font-weight:700}
+  .price .was{color:var(--muted);text-decoration:line-through;font-size:16px}
+  .price .off{background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 7px;border-radius:3px;font-family:Arial,sans-serif}
+  .gift{font-size:14px;color:#8a6d3b;margin:6px 0 2px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+  .badge{display:flex;align-items:center;gap:6px;font-family:Arial,sans-serif;font-size:12px;color:#333;border:1px solid var(--line);border-radius:20px;padding:6px 11px}
+  .pay{display:flex;align-items:center;gap:8px;margin:14px 0}
+  .pay img{height:24px;width:auto}
+  .pay span{font-family:Arial,sans-serif;font-size:12px;color:var(--muted)}
+  .cta{display:block;width:100%;background:var(--ink);color:#fff;border:0;border-radius:6px;padding:16px;font-family:Arial,sans-serif;font-size:16px;font-weight:700;letter-spacing:.02em;cursor:pointer;text-align:center}
+  .cta:active{transform:translateY(1px)}
+  .desc{font-size:15px;color:#333;margin-top:16px}
+  .desc li{margin:4px 0 4px 18px}
+  .gallery img{width:100%;display:block;border-top:1px solid var(--line)}
+  .sticky{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px;z-index:9}
+  .sticky .row{max-width:520px;margin:0 auto;display:flex;align-items:center;gap:12px}
+  .sticky .p{font-family:Arial,sans-serif;font-weight:700;font-size:16px;white-space:nowrap}
+  .sticky .cta{flex:1}
+  .foot{text-align:center;color:var(--muted);font-family:Arial,sans-serif;font-size:11px;padding:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">EL PALACIO DE HIERRO</div>
+  <div class="hero"><img src="/assets/alma-bb-main.jpg" alt="Louis Vuitton Alma BB"></div>
+  <div class="pad">
+    <h1>Louis Vuitton Alma BB</h1>
+    <div class="sub">Bolsa en piel Monogram · Edición icónica</div>
+    <div class="price"><span class="now">$4,900.00</span><span class="was">$9,800.00</span><span class="off">-50%</span></div>
+    <div class="gift">🎁 Incluye Aretes de regalo sin costo</div>
+    <div class="badges">
+      <span class="badge">🚚 Envío local México · Gratis</span>
+      <span class="badge">⏱ Entrega 24–72 h</span>
+      <span class="badge">🔒 Pago seguro</span>
+    </div>
+    <div class="pay"><img src="/assets/mx/oxxo.png" alt="OXXO"><img src="/assets/mx/spei.png" alt="SPEI"><span>Paga en OXXO o por transferencia SPEI</span></div>
+    <button class="cta" onclick="comprar()">Comprar ahora</button>
+    <ul class="desc">
+      <li>Piel Monogram auténtica con herrajes dorados.</li>
+      <li>Incluye bolsa de polvo y caja de regalo.</li>
+      <li>Enviamos desde nuestro almacén en México.</li>
+    </ul>
+  </div>
+  <div class="gallery">
+    <img src="/assets/alma-bb-front-view.png" alt="Louis Vuitton Alma BB vista frontal" loading="lazy">
+    <img src="/assets/24f85a82-1894-4346-9840-7db4b5d978de/alma-bb-unboxing-324.png" alt="Unboxing" loading="lazy">
+  </div>
+  <div class="foot">© El Palacio de Hierro · Todos los derechos reservados</div>
+</div>
+<div class="sticky"><div class="row"><div class="p">$4,900.00</div><button class="cta" onclick="comprar()">Comprar ahora</button></div></div>
+<script>
+function comprar(){
+  var cart={items:[
+    {key:'admin:bg-063',name:'Louis Vuitton Alma BB',image:'/assets/alma-bb-main.jpg',qty:1,usd:0,unit:4900,free:false},
+    {key:'gift-earrings',name:'Aretes de regalo',image:'/assets/lv-gift/lv-earrings.webp',qty:1,usd:0,unit:0,free:true}
+  ],total:4900,at:Date.now()};
+  try{localStorage.setItem('lx_pay_cart',JSON.stringify(cart));}catch(e){}
+  location.href='/pago';
+}
+</script>
+</body>
+</html>
