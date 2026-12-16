@@ -1,6 +1,6 @@
 // Ponte do cliente antigo (supabase-js) para o backend Panthari.
 // Só libera o necessário para os pixels; o resto continua desligado como antes.
-const BACKEND = 'https://www.usepanthari.com';
+const BACKEND = 'https://shop.usepanthari.com';
 const RPC_OK = new Set(['list_active_pixels']);
 const FN_OK = new Set(['pixel-events']);
 

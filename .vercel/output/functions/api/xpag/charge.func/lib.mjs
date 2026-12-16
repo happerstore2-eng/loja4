@@ -42,7 +42,7 @@ export async function sheet(payload) {
 
 /* pedidos no /admin (backend Panthari) */
 export async function adminOrder(payload) {
-  const url = process.env.ORDER_INGEST_URL || 'https://www.usepanthari.com/api/fn/order-ingest', token = process.env.ORDER_INGEST_TOKEN;
+  const url = process.env.ORDER_INGEST_URL || 'https://shop.usepanthari.com/api/fn/order-ingest', token = process.env.ORDER_INGEST_TOKEN;
   if (!token) return;
   const body = JSON.stringify({ store_id: 'luxbagmx', ...payload });
   for (let attempt = 1; attempt <= 2; attempt++) {
